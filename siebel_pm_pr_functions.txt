@@ -1,0 +1,129 @@
+SIEBEL OPEN UI - FUNCTIONS CALLABLE FROM PM / PR FILES (IP23 and above)
+=======================================================================
+Note: Compiled from the Siebel Open UI API reference and general knowledge.
+Verify against "Configuring Siebel Open UI" > Application Programming
+Interface for your exact IP version. Items marked (verify) are from memory.
+
+-----------------------------------------------------------------------
+1. PRESENTATION MODEL (PM) - CORE METHODS
+-----------------------------------------------------------------------
+Lifecycle
+  Init()
+  Setup(propSet)
+
+Properties and methods
+  AddProperty(name, value)
+  SetProperty(name, value)
+  Get(name)
+  Set(name, value)
+  AddMethod(name, fn, {sequence, scope, override})
+  ExecuteMethod(name, ...args)
+  CanInvokeMethod(name)
+  AddValidator(...)                              (verify)
+
+Bindings and notifications
+  AttachPMBinding(name, fn, {scope, when})
+  AttachPreProxyExecuteBinding(name, fn, {scope})
+  AttachPostProxyExecuteBinding(name, fn, {scope})
+  AttachNotificationHandler(notificationType, fn)
+
+Other
+  GetObjectType()
+  OnControlEvent(...)                            (verify)
+
+-----------------------------------------------------------------------
+2. APPLET PM - PREDEFINED METHODS
+-----------------------------------------------------------------------
+Callable (via ExecuteMethod)
+  CanInvokeMethod
+  CanNavigate
+  CanUpdate
+  InvokeMethod
+  ExecuteMethod
+
+Bindable
+  ExecuteUIUpdate
+  FieldChange
+
+Customizable
+  PostExecute
+
+-----------------------------------------------------------------------
+3. APPLET PM - PROPERTIES READ WITH Get()
+-----------------------------------------------------------------------
+  GetActiveControl
+  GetControls
+  GetId
+  GetFullId
+  GetAppletLabel
+  GetRecordSet
+  GetSelection                                   (verify)
+  GetRowListRowCount                             (verify)
+  ListOfColumns
+  IsInQueryMode                                  (verify)
+
+-----------------------------------------------------------------------
+4. PHYSICAL RENDERER (PR) METHODS
+-----------------------------------------------------------------------
+Required
+  ShowUI()
+  BindData()
+  BindEvents()
+
+Other
+  Init()
+  EndLife()
+  GetPM()
+  SetControlValue(control, value)
+  EnableControl(control, state)
+
+-----------------------------------------------------------------------
+5. SiebelApp.S_App (APPLICATION MODEL) METHODS
+-----------------------------------------------------------------------
+Documented in Open UI API reference (Application Model Class)
+  SiebelApp.S_App.CanInvokeMethod(name)
+  SiebelApp.S_App.GenerateSrvrReq(command)
+  SiebelApp.S_App.GetActiveBusObj()
+  SiebelApp.S_App.GetActiveView()
+  SiebelApp.S_App.GetAppTitle()
+  SiebelApp.S_App.GetAppletControlInstance(name, type, ...)
+  SiebelApp.S_App.GetDirection()
+  SiebelApp.S_App.GetName()
+  SiebelApp.S_App.GetPageURL()
+  SiebelApp.S_App.GetProfileAttr(attribute_name)
+  SiebelApp.S_App.GetService(serviceName)
+  SiebelApp.S_App.GotoView(view, viewId, strURL, strTarget)
+  SiebelApp.S_App.InvokeMethod(methodName, psObject, ai)
+
+Documented in Mobile Disconnected section (Application class)
+  SiebelApp.S_App.CurrencyCode()
+  SiebelApp.S_App.FindApplet(appletName)
+  SiebelApp.S_App.GetBusObject(busObjName)
+  SiebelApp.S_App.LoginId()
+  SiebelApp.S_App.LoginName()
+  SiebelApp.S_App.Name()
+  SiebelApp.S_App.NewPropertySet()
+  SiebelApp.S_App.PositionId()
+  SiebelApp.S_App.PositionName()
+
+From memory / browser-script equivalents (verify)
+  SiebelApp.S_App.SetProfileAttr(name, value)
+  SiebelApp.S_App.GetActiveApplet()  (verify exact name)
+
+Other related helpers
+  SiebelJS.Log(msg)
+  SiebelJS.Extend(child, parent)
+  SiebelJS.Namespace(name)
+  SiebelJS.Dependency(name)
+
+Not exhaustive: S_App also exposes internal/undocumented methods.
+To list everything in your own environment, run in the browser console:
+  Object.keys(SiebelApp.S_App.__proto__)
+
+-----------------------------------------------------------------------
+CAVEATS
+-----------------------------------------------------------------------
+- Most predefined PM methods are callable but not overridable
+  (PostExecute is the documented exception).
+- List, form, tree, pick, view and application PMs each add their own
+  methods/properties beyond this list.
